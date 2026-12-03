@@ -228,6 +228,10 @@ class GridFieldDetailForm_ItemRequest extends SS_GridFieldDetailForm_ItemRequest
         $controller = $this->getToplevelController();
         $list = $this->gridField->getList();
 
+        if ($new_record && !$this->record->canCreate()) {
+            return $controller->httpError(403);
+        }
+
         if (!$this->record->canEdit()) {
             return $controller->httpError(403);
         }
